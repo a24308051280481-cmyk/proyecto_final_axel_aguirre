@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Control de Facturación - Vitaliv</title>
+    <style>
+        body {
+            font-family: "Franklin Gothic Demi", Helvetica, sans-serif;
+            background-color: white;
+            margin: 20px;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid rgb(60, 179, 113);
+            padding-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+        }
+        th {
+            background-color: #eee;
+            padding: 8px;
+            text-align: left;
+        }
+        td {
+            padding: 8px;
+            text-align: left;
+        }
+
+        /* Estilo para el botón de registrar */
+        .contenedor-boton {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .btn-registrar {
+            background-color: #1e3a47;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            font-family: Arial, sans-serif;
+            transition: background-color 0.3s;
+        }
+        .btn-registrar:hover {
+            background-color: #4db6ac;
+        }
+    </style>
+</head>
+<body>
+    <h2>Control de Facturación y Pagos </h2>
+    <table border="1">
+    <thead>
+        <tr>
+            <th>metodo_pago</th>
+            <th>medicamento_recetado</th>
+            <th>subtotal</th>
+            <th>iva</th>
+            <th>total</th>
+            <th>Acciones</th> </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>efectivo</td>
+            <td>suero rehidratante</td>
+            <td>4500</td>
+            <td>1100</td>
+            <td>5220</td>
+            <td>-</td> </tr>
+        <tr>
+            <td>tarjeta</td>
+            <td>antihistaminicos</td>
+            <td>6900</td>
+            <td>1072</td>
+            <td>7772</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>efectivo</td>
+            <td>ISRS</td>
+            <td>12500</td>
+            <td>2000</td>
+            <td>14500</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>tarjeta</td>
+            <td>enzimas cardiacas</td>
+            <td>15300</td>
+            <td>2300</td>
+            <td>17480</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>efectivo</td>
+            <td>hidratacion</td>
+            <td>9800</td>
+            <td>1568</td>
+            <td>11368</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>tarjeta</td>
+            <td>analgesicos fuertes</td>
+            <td>11200</td>
+            <td>1792</td>
+            <td>12992</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>tarjeta</td>
+            <td>broncodilatadores</td>
+            <td>8900</td>
+            <td>1424</td>
+            <td>10324</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>tarjeta</td>
+            <td>paracetamol IV</td>
+            <td>5600</td>
+            <td>896</td>
+            <td>6496</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>efectivo</td>
+            <td>analgesicos</td>
+            <td>13400</td>
+            <td>2144</td>
+            <td>15544</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>tarjeta</td>
+            <td>antibioticos</td>
+            <td>7200</td>
+            <td>1152</td>
+            <td>8352</td>
+            <td>-</td>
+        </tr>
+
+        {% for factura in facturaciones %}
+        <tr>
+            <td>{{ factura['metodo_pago'] }}</td>
+            <td>{{ factura['medicamento_recetado'] }}</td>
+            <td>{{ factura['subtotal'] }}</td>
+            <td>{{ factura['iva'] }}</td>
+            <td>{{ factura['total'] }}</td>
+            <td>
+                <a href="{{ url_for('facturacion.editar', id=factura['_id']) }}" style="color: #4db6ac; font-weight: bold; text-decoration: none; margin-right: 10px;">Editar</a>
+                <a href="{{ url_for('facturacion.eliminar', id=factura['_id']) }}" style="color: #e57373; font-weight: bold; text-decoration: none;" onclick="return confirm('¿Estás seguro de borrar esta factura?');">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+</table>
+
+<div class="contenedor-boton">
+    <a href="{{ url_for('facturacion.formulario') }}" class="btn-registrar">Registrar</a>
+</div>
+
+</body>
+</html>

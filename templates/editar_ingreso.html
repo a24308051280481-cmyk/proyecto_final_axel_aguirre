@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Ingreso Medico</title>
+    <style>
+        body {
+            font-family: "Franklin Gothic Demi", Helvetica, sans-serif;
+            background-color: white;
+            margin: 20px;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid rgb(60, 179, 113);
+            padding-bottom: 5px;
+        }
+        .form-container {
+            max-width: 500px;
+            margin-top: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .contenedor-botones {
+            margin-top: 20px;
+        }
+        .btn-guardar {
+            background-color: #1e3a47;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-guardar:hover {
+            background-color: #4db6ac;
+        }
+        .btn-cancelar {
+            color: #dc3545;
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Modificar Registro de Ingreso del Paciente</h2>
+
+    <div class="form-container">
+        <form action="{{ url_for('ingreso.actualizar', id=ingreso['_id']) }}" method="POST">
+            
+            <div class="form-group">
+                <label>Motivo de Ingreso:</label>
+                <input type="text" name="motivo_ingreso" value="{{ ingreso['motivo_ingreso'] }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Nivel de Dolor:</label>
+                <input type="text" name="nivel_dolor" value="{{ ingreso['nivel_dolor'] }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Operaciones Anteriores:</label>
+                <input type="text" name="operaciones_anteriores" value="{{ ingreso['operaciones_anteriores'] }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Complicaciones Previas:</label>
+                <input type="text" name="complicaciones_previas" value="{{ ingreso['complicaciones_previas'] }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Ubicación de Cama:</label>
+                <input type="text" name="ubicacion_cama" value="{{ ingreso['ubicacion_cama'] }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Fecha de Ingreso:</label>
+                <input type="text" name="fecha_de_ingreso" value="{{ ingreso['fecha_de_ingreso'] }}">
+            </div>
+
+            <div class="contenedor-botones">
+                <button type="submit" class="btn-guardar">Confirmar Edición</button>
+                <a href="{{ url_for('ingreso.ver_ingresos') }}" class="btn-cancelar">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

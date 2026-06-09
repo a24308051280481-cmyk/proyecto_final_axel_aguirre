@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Jua:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Modificar Información Personal</title>
+    <style>
+        body {
+            background-color: #f7eff6;
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4a3b47;
+        }
+        header h1 {
+            font-family: "Jua", sans-serif;
+            font-size: 32px;
+            margin: 0;
+            color: #1e3a47;
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(224, 208, 221, 0.6);
+            width: 100%;
+            max-width: 650px;
+            border: 1px solid #e0d0dd;
+        }
+        /* Distribución en dos columnas para que no sea un formulario eterno */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 20px;
+        }
+        .form-group {
+            margin-bottom: 5px;
+        }
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #61505e;
+            font-size: 13px;
+        }
+        input[type="text"], input[type="number"], input[type="email"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e0d0dd;
+            border-radius: 6px;
+            font-family: "Poppins", sans-serif;
+            font-size: 13px;
+            background-color: #faf7fa;
+            color: #333;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4db6ac;
+            background-color: #fff;
+            box-shadow: 0 0 5px rgba(77, 182, 172, 0.4);
+        }
+        .btn-submit {
+            background-color: #1e3a47; 
+            color: white;
+            border: none;
+            padding: 14px 15px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            font-family: "Poppins", sans-serif;
+        }
+        .btn-submit:hover {
+            background-color: #4db6ac;
+        }
+        .btn-back {
+            display: inline-block;
+            text-align: center;
+            margin-top: 20px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Modificar Expediente del Paciente</h1>
+    <p>Actualización de datos generales e historial médico</p>
+    <img src="/static/fo.png" alt="Logo Vitaliv" width="400">
+</header>
+
+<main>
+    <div class="form-container">
+        <form action="/personal/actualizar/{{ paciente['_id'] }}" method="POST">
+            
+            <div class="form-grid">
+                
+                <div class="form-group">
+                    <label>ID del Paciente:</label>
+                    <input type="text" name="id_paciente" value="{{ paciente['id_paciente'] }}" readonly style="background-color: #e9ecef; cursor: not-allowed;">
+                </div>
+
+                <div class="form-group">
+                    <label>Nombre Completo:</label>
+                    <input type="text" name="nombre" value="{{ paciente['nombre'] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Fecha de Nacimiento:</label>
+                    <input type="text" name="fecha_nac" value="{{ paciente['fecha_nac'] }}" placeholder="Ej: 11/6/1994" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Sexo:</label>
+                    <input type="text" name="sexo" value="{{ paciente['sexo'] }}" placeholder="M / F" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Dirección Doméstica:</label>
+                    <input type="text" name="direccion" value="{{ paciente['direccion'] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Teléfono Principal:</label>
+                    <input type="text" name="telefono" value="{{ paciente['telefono'] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Tipo de Sangre:</label>
+                    <input type="text" name="tipo de sangre" value="{{ paciente['tipo de sangre'] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Correo Electrónico:</label>
+                    <input type="email" name="correo" value="{{ paciente['correo'] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>RFC:</label>
+                    <input type="text" name="RFC" value="{{ paciente['RFC'] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Alergias Detectadas:</label>
+                    <input type="text" name="alergias" value="{{ paciente['alergias'] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Enfermedades Crónicas:</label>
+                    <input type="text" name="enfermedades cronicas" value="{{ paciente['enfermedades cronicas'] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Cirugías Previas:</label>
+                    <input type="text" name="cirugias previas" value="{{ paciente['cirugias previas'] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Medicamentos Usados Actualmente:</label>
+                    <input type="text" name="medicamentos usados actualmente" value="{{ paciente['medicamentos usados actualmente'] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Hábitos (Ej: Fuma, Ejercicio):</label>
+                    <input type="text" name="habitos" value="{{ paciente['habitos'] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Teléfono de Emergencia:</label>
+                    <input type="text" name="telefono de emergencia" value="{{ paciente['telefono de emergencia'] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Parentesco del Contacto:</label>
+                    <input type="text" name="parentesco" value="{{ paciente['parentesco'] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Aseguradora:</label>
+                    <input type="text" name="aseguradora" value="{{ paciente['aseguradora'] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Fecha y Hora de Ingreso:</label>
+                    <input type="text" name="fecha_de_ingreso" value="{{ paciente['fecha_de_ingreso'] }}" placeholder="Ej: 13/feb/26 - 10:46" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Doctor a Cargo:</label>
+                    <input type="text" name="doctor acargo" value="{{ paciente['doctor acargo'] }}" required>
+                </div>
+
+            </div>
+            
+            <button type="submit" class="btn-submit">Guardar Cambios del Expediente</button>
+        </form>
+        
+        <center><a href="{{ url_for('personal.ver_personal') }}" class="btn-back">← Volver a la tabla de pacientes</a></center>
+    </div>
+</main>
+
+</body>
+</html>

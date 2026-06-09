@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Ingresos Medicos</title>
+    <style>
+        body {
+            font-family: "Franklin Gothic Demi", Helvetica, sans-serif;
+            background-color: white;
+            margin: 20px;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid rgb(60, 179, 113);
+            padding-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+        }
+        th {
+            background-color: #eee;
+            padding: 8px;
+            text-align: left;
+        }
+        td {
+            padding: 8px;
+            text-align: left;
+        }
+    
+        .contenedor-boton {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .btn-registrar {
+            background-color: #1e3a47;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            font-family: Arial, sans-serif;
+        }
+        .btn-registrar:hover {
+            background-color: #4db6ac;
+        }
+        .btn-accion-editar {
+            color: #007bff;
+            font-weight: bold;
+            text-decoration: none;
+            margin-right: 8px;
+        }
+        .btn-accion-eliminar {
+            color: #dc3545;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <h2>Registro de Ingresos Medicos de los Pacientes</h2>
+    <table border="1">
+        <thead>
+        <tr>
+            <th>motivo_ingreso</th>
+            <th>nivel_dolor</th>
+            <th>operaciones_anteriores</th>
+            <th>complicaciones_previas</th>
+            <th>ubicacion_cama</th>
+            <th>fecha_ingreso</th> <th>Acciones</th> 
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>cefalea intensa</td>
+            <td>8/10</td>
+            <td>ninguna</td>
+            <td>ninguna</td>
+            <td>cama: 15-piso 1</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>quemaduras</td>
+            <td>3/10</td>
+            <td>cirugia de cataratas</td>
+            <td>ninguna</td>
+            <td>cama: 20-piso 2</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>crisis hipertensiva</td>
+            <td>2/10</td>
+            <td>ninguna</td>
+            <td>paro respiratorio</td>
+            <td>cama: 30-piso 2</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>dolor toracico</td>
+            <td>6/10</td>
+            <td>ninguna</td>
+            <td>ninguna</td>
+            <td>cama: 215-piso 3</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>perdida de conciencia</td>
+            <td>0/10</td>
+            <td>ninguna</td>
+            <td>ninguna</td>
+            <td>cama: 302-piso 4</td>
+            <td>-</td>
+            <td>-</td> 
+        </tr>
+        <tr>
+            <td>traumatismo por caida</td>
+            <td>9/10</td>
+            <td>reparacion de hernia</td>
+            <td>ninguna</td>
+            <td>cama: 8-piso 1</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>dificultad respiratoria</td>
+            <td>1/10</td>
+            <td>apendicectomia</td>
+            <td>ninguna</td>
+            <td>cama: 104-piso 2</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>fiebre persistente</td>
+            <td>5/10</td>
+            <td>ninguna</td>
+            <td>ninguna</td>
+            <td>cama: 3-piso 1</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>dolor abdominal agudo</td>
+            <td>10/10</td>
+            <td>ninguna</td>
+            <td>ninguna</td>
+            <td>cama: 412-piso 4</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>reaccion alergica</td>
+            <td>4/10</td>
+            <td>ninguna</td>
+            <td>ninguna</td>
+            <td>cama: 12-piso 1</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+
+        {% for ingreso in motivo_ingreso %}
+        <tr>
+            <td>{{ ingreso['motivo_ingreso'] }}</td>
+            <td>{{ ingreso['nivel_dolor'] }}</td>
+            <td>{{ ingreso['operaciones_anteriores'] }}</td>
+            <td>{{ ingreso['complicaciones_previas'] }}</td>
+            <td>{{ ingreso['ubicacion_cama'] }}</td>
+            <td>{{ ingreso['fecha_de_ingreso'] }}</td>
+            <td>
+                <a href="{{ url_for('ingreso.editar', id=ingreso['_id']) }}" class="btn-accion-editar">Editar</a>
+                <a href="{{ url_for('ingreso.eliminar', id=ingreso['_id']) }}" class="btn-accion-eliminar" onclick="return confirm('¿Seguro que deseas eliminar este registro?');">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="contenedor-boton">
+        <a href="{{ url_for('ingreso.formulario') }}" class="btn-registrar">Registrar nuevo ingreso</a>
+    </div>
+</body>
+</html>

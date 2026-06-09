@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Jua:wght@400;700&display=swap&quot; rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap&quot; rel="stylesheet">
+    <title>informacion de registro </title>
+</head>
+<body>
+
+<header>
+    <h1>informacion de registros de pacientes</h1>
+    <img src="/static/fo.png" alt="Imagen Footer" width="500"...>
+    <p>  </p>
+
+<main>
+    <div class="form-container">
+        <form action="/personal/guardar" method="POST">
+            <div class="form-group">
+                <label>ID del Paciente:</label>
+                <input type="number" name="id_paciente" required>
+            </div>
+        
+            <div class="form-group">
+                <label>Nombre:</label>
+                <input type="text" name="nombre" required>
+            </div>
+        
+            <div class="form-group">
+                <label>Sexo:</label>
+                <input type="text" name="sexo" placeholder="Ej: Femenino" required>
+            </div>
+
+            <div class="form-group">
+                <label>Fecha de Nacimiento:</label>
+                <input type="date" name="fecha_nac" required>
+            </div>
+
+        
+    
+            <div class="form-group">
+                <label>Direcci�n:</label>
+                <input type="text" name="direccion" placeholder="Ej: Calle Azul, #2376" required>
+            </div>
+
+            <div class="form-group">
+                <label>Tel�fono:</label>
+                <input type="number" name="telefono" placeholder="Ej: 555 555" required>
+            </div>
+
+            <div class="form-group">
+                <label>tipo de sangre:</label>
+                <input type="text" name="tipo de sangre" placeholder="Ej: 21" required>
+            </div>
+
+            <div class="form-group">
+                <label>correo:</label>
+                <input type="text" name="correo" placeholder="Ej: 21" required>
+            </div>
+
+            <div class="form-group">
+                <label>RFC:</label>
+                <input type="text" name="RFC" placeholder="Ej: 21" required>
+            </div>
+
+            <div class="form-group">
+                <label>alergias:</label>
+                <input type="text" name="alergias" placeholder="Ej: 21" required>
+            </div>
+
+            <div class="form-group">
+                <label>enfermedades cronicas:</label>
+                <input type="text" name="enfermedades cronicas" placeholder="Ej: 21" required>
+            </div>
+            
+            <div class="form-group">
+                <label>cirugias previas:</label>
+                <input type="text" name="cirugias previas" placeholder="Ej: 21" required>
+            </div>
+            
+            <div class="form-group">
+                <label>medicamentos usado actualmente:</label>
+                <input type="text" name="medicamentos usados actualmente" placeholder="Ej: 21" required>
+            </div>
+
+            <div class="form-group">
+                <label>habitos:</label>
+                <input type="text" name="habitos" placeholder="Ej: 21" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Tel�fono de emergencia:</label>
+                <input type="number" name="telefono de emergencia" placeholder="Ej: 555 555" required>
+            </div>
+            
+            <div class="form-group">
+                <label>parentesco:</label>
+                <input type="text" name="parentesco" placeholder="Ej: 21" required>
+            </div>
+
+            <div class="form-group">
+                <label>aseguradora:</label>
+                <input type="text" name="aseguradora" placeholder="Ej: 21" required>
+            </div>
+
+            <div class="form-group">
+                <label>Fecha de ingreso:</label>
+                <input type="date" name="fecha_de_ingreso" required>
+            </div>
+
+            <div class="form-group">
+                <label>doctor acargo:</label>
+                <input type="text" name="doctor acargo" placeholder="Ej: 21" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Dar de alta al Paciente</button>
+        </form>
+    </div>
+
+    <a href="index.html" class="btn-back"> Volver al Inicio</a>
+</main>
+
+<footer>
+    <p>Axel osmar aguirre ontiveros - Programaci�n</p>
+    <p>24308051280481- 4-I</p>
+</footer>
+
+</body>
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Poppins", sans-serif;
+        background-color: #fcf8fb;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    header {
+        background-color:#4db6ac;
+        width: 100%;
+        padding: 20px 0;
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    h1 {
+        color: #3d2d3a;
+        font-family: 'Jua', sans-serif;
+        margin: 0;
+        font-size: 2rem;
+    }
+
+    main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding: 40px 20px;
+        flex: 1;
+    }
+
+    .form-container {
+        max-width: 500px;
+        width: 100%;
+        background: white;
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(245, 228, 242, 0.7);
+        border-top: 6px solid black;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #555;
+        font-size: 14px;
+    }
+
+    input[type="text"], input[type="number"], input[type="date"] {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #e0d0dd;
+        border-radius: 6px;
+        font-family: "Poppins", sans-serif;
+        font-size: 14px;
+        background-color: #faf7fa;
+        color: #333;
+        transition: all 0.3s ease;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #ca9ec3;
+        background-color: #fff;
+        box-shadow: 0 0 5px rgba(202, 158, 195, 0.4);
+    }
+
+    .btn-submit {
+        background-color: #ca9ec3;
+        color: white;
+        border: none;
+        padding: 14px 15px;
+        width: 100%;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        font-family: "Poppins", sans-serif;
+        margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+        background-color: #3bbaa1;
+    }
+
+    .btn-back {
+        display: inline-block;
+        text-align: center;
+        margin-top: 25px;
+        color: #888;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+    .btn-back:hover {
+        color: #3bbaa1;
+    }
+
+    footer {
+        width: 100%;
+        background-color: white;
+        padding: 15px 0;
+        text-align: center;
+        font-size: 13px;
+        color: #776a78;
+    }
+
+    footer p {
+        margin: 4px 0;
+        font-family: 'Poppins', sans-serif;
+    }
+</style>
+</html>

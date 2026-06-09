@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Información Personal</title>
+    <style>
+        body {
+            font-family: "Franklin Gothic Demi", Helvetica, sans-serif;
+            background-color: white;
+            margin: 20px;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid rgb(60, 179, 113);
+            padding-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+        }
+        th {
+            background-color: #eee;
+            padding: 8px;
+            text-align: left;
+        }
+        td {
+            padding: 8px;
+            text-align: left;
+        }
+        /* Estilo para el botón de registrar */
+        .contenedor-boton {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .btn-registrar {
+            background-color: #1e3a47;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            font-family: Arial, sans-serif;
+        }
+        .btn-registrar:hover {
+            background-color: #4db6ac;
+        }
+        /* Estilos básicos para los enlaces de acción */
+        .btn-accion-editar {
+            color: #007bff;
+            font-weight: bold;
+            text-decoration: none;
+            margin-right: 8px;
+        }
+        .btn-accion-eliminar {
+            color: #dc3545;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <h2>Información Personal de los Pacientes Ingresados</h2>
+    <table border="1">
+        <thead>
+        <tr>
+            <th>id_paciente</th>
+            <th>nombre</th>
+            <th>fecha_nac</th>
+            <th>sexo</th>
+            <th>direccion</th>
+            <th>telefono</th>
+            <th>tipo de sangre</th>
+            <th>correo</th>
+            <th>RFC</th>
+            <th>alergias</th>
+            <th>enfermedades cronicas</th>
+            <th>cirugias previas</th>
+            <th>medicamentos usados actualmente</th>
+            <th>habitos</th>
+            <th>telefono de emergencia</th>
+            <th>parentesco</th>
+            <th>aseguradora</th>
+            <th>fecha_de_ingreso</th>
+            <th>doctor acargo</th>
+            <th>Acciones</th> </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>P001A</td>
+            <td>Santiago Perez Gomez</td>
+            <td>12/4/1985</td>
+            <td>M</td>
+            <td>Av. De Las Americas 123</td>
+            <td>656 12345</td>
+            <td>O+</td>
+            <td>santiago@gmail.com</td>
+            <td>PEGS850412H01</td>
+            <td>Ninguna</td>
+            <td>Diabetes Tipo 2</td>
+            <td>Apendicectomia</td>
+            <td>Metformina</td>
+            <td>No fuma</td>
+            <td>656-987-6543</td>
+            <td>Esposa</td>
+            <td>IMSS</td>
+            <td>20/feb/26 - 08:30</td>
+            <td>Dr. Miguel Angel</td>
+            <td>-</td> </tr>
+        <tr>
+            <td>P002B</td>
+            <td>Mateo Hernandez Rodriguez</td>
+            <td>25/8/1990</td>
+            <td>M</td>
+            <td>Calle Benito Juarez 456</td>
+            <td>656 67890</td>
+            <td>A+</td>
+            <td>mateo@gmail.com</td>
+            <td>HERM900825M02</td>
+            <td>Penicilina</td>
+            <td>Ninguna</td>
+            <td>Ninguna</td>
+            <td>Ninguno</td>
+            <td>Fuma</td>
+            <td>656-456-7890</td>
+            <td>Madre</td>
+            <td>GNP Seguros</td>
+            <td>20/feb/26 - 09:15</td>
+            <td>Dra. Sofia Elena</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>P003C</td>
+            <td>Sebastian Garcia Fernandez</td>
+            <td>5/12/1978</td>
+            <td>M</td>
+            <td>Paseo del Triunfo 789</td>
+            <td>656 11223</td>
+            <td>B+</td>
+            <td>sebastian@gmail.com</td>
+            <td>GAFS781205H03</td>
+            <td>Ninguna</td>
+            <td>Hipertension</td>
+            <td>Cirugia de rodilla</td>
+            <td>Losartan</td>
+            <td>No fuma</td>
+            <td>656-321-0987</td>
+            <td>Hermano</td>
+            <td>Particular</td>
+            <td>20/feb/26 - 11:00</td>
+            <td>Dr. Jorge Alberto</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>P004D</td>
+            <td>Leonardo Martinez Lopez</td>
+            <td>18/2/2000</td>
+            <td>M</td>
+            <td>Calle 16 de Septiembre 101</td>
+            <td>656 44556</td>
+            <td>AB+</td>
+            <td>leonardo@gmail.com</td>
+            <td>MALL000218M04</td>
+            <td>Polvo</td>
+            <td>Asma</td>
+            <td>Ninguna</td>
+            <td>Salbutamol</td>
+            <td>No fuma</td>
+            <td>656-789-0123</td>
+            <td>Padre</td>
+            <td>AXA Seguros</td>
+            <td>20/feb/26 - 14:45</td>
+            <td>Dra. Katia Alejandra</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>P005E</td>
+            <td>Matias Lopez Gonzalez</td>
+            <td>30/7/1965</td>
+            <td>M</td>
+            <td>Av. Tecnologico 202</td>
+            <td>656 77889</td>
+            <td>O-</td>
+            <td>matias@gmail.com</td>
+            <td>LOGM650730H05</td>
+            <td>Ninguna</td>
+            <td>Ninguna</td>
+            <td>Colecistectomia</td>
+            <td>Ninguno</td>
+            <td>No fuma</td>
+            <td>656-234-5678</td>
+            <td>Hijo</td>
+            <td>ISSSTE</td>
+            <td>20/feb/26 - 16:20</td>
+            <td>Dr. Miguel Angel</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>P006A</td>
+            <td>Alejandro Gonzales Perez</td>
+            <td>14/5/1988</td>
+            <td>M</td>
+            <td>Calle de las Flores</td>
+            <td>656 14253</td>
+            <td>A-</td>
+            <td>alejandro@gmail.com</td>
+            <td>GOPA880514H02</td>
+            <td>Mariscos</td>
+            <td>Ninguna</td>
+            <td>Ninguna</td>
+            <td>Ninguno</td>
+            <td>No fuma</td>
+            <td>656-541-2369</td>
+            <td>Esposa</td>
+            <td>Axa Seguros</td>
+            <td>12/feb/26 - 08:30</td>
+            <td>Dr. Miguel Angel</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>P007B</td>
+            <td>Sofia Rodriguez Martinez</td>
+            <td>22/9/1995</td>
+            <td>F</td>
+            <td>Av. Principal Poniente</td>
+            <td>656 78912</td>
+            <td>O+</td>
+            <td>sofia@gmail.com</td>
+            <td>ROMS950922M03</td>
+            <td>Ninguna</td>
+            <td>Hipotiroidismo</td>
+            <td>Ninguna</td>
+            <td>Levotiroxina</td>
+            <td>No fuma</td>
+            <td>656-987-1234</td>
+            <td>Madre</td>
+            <td>GNP</td>
+            <td>12/feb/26 - 09:15</td>
+            <td>Dra. Sofia Elena</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>P008C</td>
+            <td>Diego Ramirez Sanchez</td>
+            <td>8/12/1980</td>
+            <td>M</td>
+            <td>Calle de los Pinos</td>
+            <td>656 32145</td>
+            <td>AB-</td>
+            <td>diego@gmail.com</td>
+            <td>RASD801208H04</td>
+            <td>Ninguna</td>
+            <td>Ninguna</td>
+            <td>Apendicectomia</td>
+            <td>Ninguno</td>
+            <td>Fuma</td>
+            <td>656-123-9874</td>
+            <td>Hermano</td>
+            <td>Particular</td>
+            <td>13/feb/26 - 11:00</td>
+            <td>Dr. Jorge Alberto</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>P009E</td>
+            <td>Emiliano Dias Torres</td>
+            <td>11/6/1994</td>
+            <td>M</td>
+            <td>Calle Francisco Dias</td>
+            <td>656 56273</td>
+            <td>B-</td>
+            <td>emiliano@gmail.com</td>
+            <td>DITE991111S14</td>
+            <td>Ninguna</td>
+            <td>Obesidad morbida</td>
+            <td>Ninguna</td>
+            <td>Ninguno</td>
+            <td>Fuma</td>
+            <td>656-142-8903</td>
+            <td>Padre</td>
+            <td>Ninguna</td>
+            <td>13/feb/26 - 10:46</td>
+            <td>Dr. Jorge Alberto</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>P010G</td>
+            <td>Guadalupe Ortiz Gutierrez</td>
+            <td>3/11/1992</td>
+            <td>F</td>
+            <td>Paseo de los Compositores</td>
+            <td>656 28460</td>
+            <td>O+</td>
+            <td>guadalupe@gmail.com</td>
+            <td>OIEG921103004</td>
+            <td>Ninguna Hipertension</td>
+            <td>Ninguna</td>
+            <td>Ninguna</td>
+            <td>Ninguno</td>
+            <td>Fuma</td>
+            <td>656-325-6741</td>
+            <td>Hermano</td>
+            <td>Bupa México</td>
+            <td>21/feb/26 - 18:30</td>
+            <td>Dr. Miguel Angel</td>
+            <td>-</td>
+        </tr>
+
+        {% for paciente in personal %}
+        <tr>
+            <td>{{ paciente['id_paciente'] }}</td>
+            <td>{{ paciente['nombre'] }}</td>
+            <td>{{ paciente['fecha_nac'] }}</td>
+            <td>{{ paciente['sexo'] }}</td>
+            <td>{{ paciente['direccion'] }}</td>
+            <td>{{ paciente['telefono'] }}</td>
+            <td>{{ paciente['tipo de sangre'] }}</td>
+            <td>{{ paciente['correo'] }}</td>
+            <td>{{ paciente['RFC'] }}</td>
+            <td>{{ paciente['alergias'] }}</td>
+            <td>{{ paciente['enfermedades cronicas'] }}</td>
+            <td>{{ paciente['cirugias previas'] }}</td>
+            <td>{{ paciente['medicamentos usados actualmente'] }}</td>
+            <td>{{ paciente['habitos'] }}</td>
+            <td>{{ paciente['telefono de emergencia'] }}</td>
+            <td>{{ paciente['parentesco'] }}</td>
+            <td>{{ paciente['aseguradora'] }}</td>
+            <td>{{ paciente['fecha_de_ingreso'] }}</td>
+            <td>{{ paciente['doctor acargo'] }}</td>
+            <td>
+                <a href="/personal/editar/{{ paciente['_id'] }}" class="btn-accion-editar">Editar</a>
+                <a href="/personal/eliminar/{{ paciente['_id'] }}" onclick="return confirm('¿Estás seguro de eliminar este paciente?');" class="btn-accion-eliminar">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+<div class="contenedor-boton">
+    <a href="/personal/nueva" class="btn-registrar">Registrar</a>
+</div>
+
+</body>
+</html>

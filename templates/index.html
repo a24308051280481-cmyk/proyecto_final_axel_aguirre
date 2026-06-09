@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Vitaliv Hospital</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Times New Roman", Helvetica, sans-serif;
+            margin: 0;
+            background-color: #f4f7f6;
+        }
+
+        header {
+            background-color: #1e3a47;
+            padding: 20px;
+            color: white;
+            overflow: hidden; 
+        }
+
+        header img {
+            float: left;
+            margin-right: 20px;
+        }
+
+        header h2 {
+            margin: 10px 0 0 0;
+            font-size: 30px;
+        }
+
+        nav {
+            float: left;
+            width: 25%;
+            background-color: #4db6ac;
+            padding: 20px;
+            min-height: 500px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-bottom: 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            background-color: #3bbaa1;
+            color: #1e3a47;
+            border-color: #3bbaa1;
+        }
+
+        article {
+            float: left;
+            width: 75%;
+            padding: 20px;
+            background-color: white;
+            min-height: 500px;
+        }
+
+        section::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .contenido-seccion {
+            display: none;
+            padding: 20px;
+            border: 1px solid #ccc;
+            margin-top: 20px;
+        }
+
+        .contenido-seccion:target {
+            display: block;
+        }
+
+        footer {
+            background-color: #12232b;
+            padding: 15px;
+            text-align: center;
+            color: #d1dcde;
+            clear: both;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="/static/vitaliv.png" alt="Logo Vitaliv" width="100">
+        <h2>Vitaliv Hospital</h2>
+    </header>
+
+    <section>
+        <nav>
+            <ul>
+                <li><a href="/personal/">informacion personal</a></li>
+                <li><a href="/motivo_ingreso/">Motivo de Ingreso</a></li>
+                <li><a href="/facturaciones/">Facturaciones</a></li>
+        </ul>
+        </nav>
+
+        <article>
+            <div id="inicio">
+                <h1>ESPECIFICACIONES</h1>
+                <p>vitaliv hospital es mi proyecto de sitio web html que se basa en un hospital o mas que un hospital es la administracion de uno como ingormacion de pacientes su motivo de ingreso y sus facturaciones que dentro de los mismas coloecciones hay otros campos como el de telefono principal,doctor que lo atendio,si toma medicamento y entre otras.</p>
+                <img src="/static/hospital.png" width="500">
+            </div>   
+
+            <div id="personal" class="contenido-seccion">
+                <h2>Documento: Tabla_Informacion_Personal.html</h2>
+                <p><i>(Aquí se cargará el contenido del archivo de información personal)</i></p>
+            </div>
+
+            <div id="ingreso" class="contenido-seccion">
+                <h2>Documento: Tabla_Motivos_Ingreso.html</h2>
+                <p><i>(Aquí se cargará el contenido del archivo de ingresos médicos)</i></p>
+            </div>
+
+            <div id="factura" class="contenido-seccion">
+                <h2>Documento: Tabla_Facturacion.html</h2>
+                <p><i>(Aquí se cargará el contenido del archivo de facturación)</i></p>
+            </div>
+        </article>
+    </section>
+
+    <footer>
+        <p><strong>Alumno:</strong> Axel Osmar Aguirre Ontiveros | <strong>No. Control:</strong> 24308051280481</p>
+        <p>4to Semestre - Grupo i - Especialidad: Programación submodulo:Bases de Datos No Relacionales</p>
+        <div style="margin-top: 15px;">
+            <img src="/static/fo.png" alt="Imagen Footer" width="500"...>
+        </div>
+    </footer>
+
+</body>
+</html>
